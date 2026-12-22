@@ -1,0 +1,52 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Install server packages",
+      "type": "npm",
+      "script": "install",
+      "path": "server"
+    },
+    {
+      "label": "Start server",
+      "detail": "Serves the API and the built web app at http://localhost:3000",
+      "type": "npm",
+      "script": "dev",
+      "path": "server",
+      "isBackground": true,
+      "problemMatcher": {
+        "pattern": { "regexp": "^(Error: .*)$", "message": 1 },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "scripts/dev.js",
+          "endsPattern": "Ready at|EADDRINUSE"
+        }
+      }
+    },
+    {
+      "label": "Test server",
+      "type": "npm",
+      "script": "test",
+      "path": "server",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Test app",
+      "type": "shell",
+      "command": "flutter test",
+      "options": { "cwd": "${workspaceFolder}/app" },
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Build web app",
+      "detail": "Puts the finished web app in server/public",
+      "type": "shell",
+      "command": "flutter build web --release --no-web-resources-cdn -o ../server/public",
+      "options": { "cwd": "${workspaceFolder}/app" },
+      "group": "build",
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+# server/ and app/ have their own lists. These are never wanted anywhere.
+.env
+.env.*
+!.env.example
+*.apk
+*.aab
+*.jks
+*.keystore
+key.properties
+.vercel/
+node_modules/
+.DS_Store

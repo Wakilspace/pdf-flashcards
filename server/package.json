@@ -1,0 +1,21 @@
+{
+  "name": "pdf-flashcards-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Small API that turns notes and PDFs into flashcards with AI",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env.local scripts/dev.js",
+    "test": "node --test",
+    "leak-scan": "node --env-file-if-exists=.env.local scripts/leak-scan.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.24.0",
+    "@google/genai": "^3.12.0",
+    "unpdf": "^3.1.0",
+    "zod": "^4.6.7"
+  }
+}
