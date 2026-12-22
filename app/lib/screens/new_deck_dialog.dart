@@ -144,7 +144,11 @@ class _NewDeckDialogState extends State<NewDeckDialog> {
           ? await _api.fromNotes(_notes.text, _count)
           : await _api.fromPdf(_pdf!.bytes, _count);
       if (_needsCode) await _settings.saveCode(_api.accessCode);
-      if (mounted) Navigator.pop(context, deck);
+      // A cancelled dialog stays mounted while it fades out. Popping again then
+      // would close the home screen.
+      if (mounted && (ModalRoute.of(context)?.isCurrent ?? false)) {
+        Navigator.pop(context, deck);
+      }
     } on ApiException catch (error) {
       _showError(error);
     } finally {

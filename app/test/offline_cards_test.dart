@@ -116,4 +116,15 @@ Osmosis: the movement of water through a membrane
       'Énergie': 'La capacité de fournir un travail.',
     });
   });
+
+  test('skips a definition only if it has the term as a whole word', () {
+    expect(
+      make('''
+Ion: a charged atom, often found in a solution
+Enzyme: one of the enzymes that speed up reactions
+Cell: the smallest cell in the body
+'''),
+      {'Ion': 'A charged atom, often found in a solution.'},
+    );
+  });
 }

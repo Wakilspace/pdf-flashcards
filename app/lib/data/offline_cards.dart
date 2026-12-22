@@ -129,12 +129,20 @@ bool _definesSomething(String text) =>
       definition.endsWith('?') ||
       definition.toLowerCase().startsWith('not ') ||
       // The answer would give the question away.
-      definition.toLowerCase().contains(term.toLowerCase())) {
+      _mentions(definition, term)) {
     return null;
   }
   final ended = RegExp(r'[.!…]$').hasMatch(definition);
   return (_capital(term), '${_capital(definition)}${ended ? '' : '.'}');
 }
+
+/// Whether [text] has [term] as a whole word, or as its plural. "Ion" is in
+/// "ions" but not in "solution".
+bool _mentions(String text, String term) => RegExp(
+  '(?<![\\p{L}\\p{N}])${RegExp.escape(term)}(?:e?s)?(?![\\p{L}\\p{N}])',
+  caseSensitive: false,
+  unicode: true,
+).hasMatch(text);
 
 String _capital(String text) => text[0].toUpperCase() + text.substring(1);
 

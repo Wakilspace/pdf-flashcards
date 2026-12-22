@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
@@ -258,6 +259,33 @@ void main() {
       });
       expect(results.single?.title, 'Énergie');
       expect(results.single?.cards.single.difficulty, Difficulty.hard);
+    });
+
+    testWidgets('cancelling as the deck arrives leaves the home screen open', (
+      tester,
+    ) async {
+      final reply = Completer<http.Response>();
+      final results = await openDialog(
+        tester,
+        (_) => reply.future,
+        send: false,
+      );
+      await tester.tap(find.text('Paste notes'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'Notes');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Make flashcards'));
+      await tester.pump();
+
+      await tester.tap(find.text('Cancel'));
+      await tester.pump(const Duration(milliseconds: 20));
+      expect(find.byType(NewDeckDialog), findsOneWidget);
+      reply.complete(http.Response('{"title":"Late","cards":[]}', 200));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(NewDeckDialog), findsNothing);
+      expect(find.text('open'), findsOneWidget);
+      expect(results, [null]);
     });
 
     testWidgets("shows the server's message and stays open", (tester) async {
